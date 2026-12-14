@@ -15,7 +15,6 @@ EmbeddedTP/
 ```
 OdisTimetableDownloaderMAUI (Solution)
 ├── OdisTimetableDownloaderMAUI.fsproj
-├── Educational code.txt
 ├── obj/.../GeneratedLicenseKey.fs        (generated at build, compiled first)
 ├── AssemblyInfo/
 │   └── AssemblyInfo.fs
@@ -61,8 +60,6 @@ OdisTimetableDownloaderMAUI (Solution)
 │   │   └── FreeMonad.fs
 │   └── StateMonads/
 │       └── StateMonad.fs
-├── Connectivity/
-│   └── Connectivity.fs
 ├── Secrets/
 │   ├── ApiKeys.fs
 │   └── Secrets.json
@@ -73,6 +70,8 @@ OdisTimetableDownloaderMAUI (Solution)
 │   │   └── TransformationLayers.fs
 │   ├── LogEntries.fs
 │   └── Logging.fs
+├── Connectivity/
+│   └── Connectivity.fs
 ├── ExceptionHandling/
 │   └── ExceptionHandlers.fs
 ├── Domain/
@@ -92,6 +91,7 @@ OdisTimetableDownloaderMAUI (Solution)
 │           └── ParseRecordData.fs
 ├── Infrastructure/
 │   ├── AndroidSpecificCodeBL/
+│   │   ├── TlsTrust.fs
 │   │   ├── AndroidClientActivation.fs
 │   │   └── AndroidMediaStore.fs
 │   └── ImpureFunctions/
@@ -100,7 +100,7 @@ OdisTimetableDownloaderMAUI (Solution)
 │       │   │   └── CreatePathsAndNames.fs
 │       │   └── ImpureFunctions/
 │       │       └── IO_Operations.fs
-│       ├── ConcurrencyGuard.fs
+│       ├── DownloadSlotManager.fs
 │       ├── JsonDataParser.fs
 │       ├── RestApiLinks.fs
 │       └── TimetableLinksParser.fs
@@ -127,6 +127,7 @@ OdisTimetableDownloaderMAUI (Solution)
 ├── XElmishUI/
 │   ├── Infrastructure/
 │   │   ├── AndroidSpecificCode/
+│   │   │   ├── Diagnostics.fs
 │   │   │   ├── AndroidSpecificCode.fs
 │   │   │   ├── AndroidStorageBridge.fs
 │   │   │   └── AndroidSAF.fs
@@ -146,7 +147,7 @@ OdisTimetableDownloaderMAUI (Solution)
 │   │   └── Mdpo.fs
 │   └── App_New_UX.fs
 ├── MauiProgram.fs
-├── Platforms/                            (conditional items, compiled after the above)
+├── Platforms/                            (conditional items compiled after MauiProgram.fs)
 │   ├── Android/
 │   │   ├── Assets/
 │   │   ├── Resources/
@@ -168,14 +169,17 @@ OdisTimetableDownloaderMAUI (Solution)
 │   ├── Fonts/
 │   ├── Images/
 │   ├── AppIcon/
-│   │   ├── appicon.svg
-│   │   └── appiconfg.svg
+│   │   ├── appicon.png
+│   │   └── appiconfg.png
 │   ├── Splash/
 │   │   └── splash.svg
 │   └── Raw/
+├── logs/
+├── EmbeddedTP/                           (separate project reference)
+│   └── ...
 └── Tests/                                (not part of the main fsproj)
     ├── Data/...
     ├── TestedCode/...
-    ├── PropertyBasedTesting.fs/
+    ├── PropertyBasedTesting.fs
     └── Program.fs
 ```
